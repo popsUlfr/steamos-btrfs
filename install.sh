@@ -905,7 +905,7 @@ rootfs_install_packages() {
   pacman_repos_check_and_fix
   PACMAN_CACHE="$(mktemp -d)"
   # special packages to handle one by one
-  local spkgs=(rmlint duperemove)
+  local spkgs=(rmlint duperemove reiserfsprogs)
   local pkgs=()
   for pkg in "${PKGS[@]}"; do
     local add=1
