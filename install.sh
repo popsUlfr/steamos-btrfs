@@ -1044,7 +1044,7 @@ rootfs_patch_files() {
     if [[ "${pf}" =~ ^home/ ]]; then
       pf="/${pf}"
     fi
-    if [[ -f "${pf}" ]]; then
+    if [[ -f "${pf}" && ! -h "${pf}" ]]; then
       if [[ ! -f "${pf}.orig" ]]; then
         eprint "Backing up '/${pf}' to '/${pf}.orig'"
         cmd cp -a "${pf}"{,.orig}

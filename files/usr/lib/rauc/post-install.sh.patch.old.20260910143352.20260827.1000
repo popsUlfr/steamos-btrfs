@@ -1,0 +1,13 @@
+--- main/usr/lib/rauc/post-install.sh	2026-08-27 23:44:20.000000000 +0200
++++ work/usr/lib/rauc/post-install.sh	2026-09-10 16:33:52.699607998 +0200
+@@ -262,6 +262,10 @@
+ umount /mnt/var
+ umount /mnt
+ 
++# SteamOS Btrfs
++NONINTERACTIVE=1 /usr/share/steamos-btrfs/install.sh "$SYMLINKS_DIR/$UPDATED_SLOT/rootfs" || \
++    fail "Failed to install SteamOS Btrfs"
++
+ #
+ # Handle the bootloaders and network configuration
+ #

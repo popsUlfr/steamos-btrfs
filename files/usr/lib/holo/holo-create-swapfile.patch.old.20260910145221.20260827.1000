@@ -1,0 +1,15 @@
+--- main/usr/lib/holo/holo-create-swapfile	2026-08-27 23:44:20.000000000 +0200
++++ work/usr/lib/holo/holo-create-swapfile	2026-09-10 16:52:21.452844227 +0200
+@@ -29,7 +29,11 @@
+ SIZE="$2"
+ 
+ create_swap_file() {
+-    /usr/bin/mkswap --file "${SWAPFILE}" --size "${SIZE}"
++    if [[ "$(findmnt -n -o FSTYPE -T "$(dirname "${SWAPFILE}")")" == "btrfs" ]]; then
++        btrfs filesystem mkswapfile --size "${SIZE}" --uuid clear "${SWAPFILE}"
++    else
++        /usr/bin/mkswap --file "${SWAPFILE}" --size "${SIZE}"
++    fi
+ }
+ 
+ if ! stat -t "${SWAPFILE}" &> /dev/null; then
